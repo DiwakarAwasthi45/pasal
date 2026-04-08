@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "./Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +23,22 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <header className="bg-green-700 text-white shadow-md sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        
+        {/* Logo */}
+        <h1 className="text-2xl font-bold tracking-wide">
+          🛍️ ShopLogo
+        </h1>
+      </div>
+    </header>
+        <Navbar/>
+        {children}
+        <footer className="bg-green-700 text-white py-5 text-center">
+footer
+        </footer>
+        </body>
     </html>
   );
 }
